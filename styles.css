@@ -1,0 +1,52 @@
+/* Minimal, responsive styles for the todo app */
+:root{
+  --bg: #f5f7fb;
+  --card: #ffffff;
+  --accent: #0066ff;
+  --muted: #6b7280;
+  --success: #10b981;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;
+  background:var(--bg);
+  color:#111827;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:2rem;
+}
+.container{
+  width:100%;
+  max-width:640px;
+  background:var(--card);
+  padding:1.25rem;
+  border-radius:10px;
+  box-shadow:0 6px 20px rgba(17,24,39,0.08);
+}
+h1{margin:0 0 1rem;font-size:1.5rem}
+.todo-form{display:flex;gap:0.5rem;margin-bottom:1rem}
+.todo-form input{
+  flex:1;padding:0.6rem 0.75rem;border:1px solid #e6e9ef;border-radius:6px;font-size:1rem
+}
+.todo-form button{padding:0.6rem 0.9rem;background:var(--accent);color:#fff;border:none;border-radius:6px;cursor:pointer}
+.todo-form button:active{transform:translateY(1px)}
+.controls{display:flex;gap:0.5rem;margin-bottom:1rem}
+.controls .filter{background:transparent;border:1px solid #e6e9ef;padding:0.4rem 0.6rem;border-radius:6px;cursor:pointer}
+.controls .filter.active{border-color:var(--accent);color:var(--accent);font-weight:600}
+.todo-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:0.5rem}
+.todo-item{display:flex;align-items:center;gap:0.75rem;padding:0.6rem;border:1px solid #f0f1f4;border-radius:8px}
+.todo-item .text{flex:1}
+.todo-item .text.completed{color:var(--muted);text-decoration:line-through}
+.todo-item button{background:transparent;border:none;cursor:pointer;color:var(--muted)}
+.todo-item .edit-input{width:100%;padding:0.4rem;border:1px solid #e6e9ef;border-radius:6px}
+.footer{display:flex;justify-content:space-between;align-items:center;margin-top:1rem}
+.clear-btn{background:transparent;border:1px solid #e6e9ef;padding:0.4rem 0.6rem;border-radius:6px;cursor:pointer}
+.count{color:var(--muted)}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media (max-width:420px){
+  .container{padding:1rem}
+  h1{font-size:1.25rem}
+}
